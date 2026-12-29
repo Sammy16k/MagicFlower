@@ -1,14 +1,10 @@
 import threading
-from textwrap import wrap
 from tkinter import *
 from tkinter import messagebox
 import customtkinter as ctk
-import docx
 from PIL import Image
 import io
 from tkinter.filedialog import askopenfilename, asksaveasfilename
-
-from click import prompt
 from google import genai
 from google.genai import types
 import time
@@ -27,7 +23,7 @@ backgroud = ctk.CTkLabel(window, image=bg_image, text="")
 backgroud.place(relwidth=1, relheight=1)
 #----------------------------------#
 
-client = genai.Client(api_key="YOUR_API_KEY")
+client = genai.Client(api_key="Your_API_KEY")
 model = "gemini-3.5-flash-lite"
 system = ("You are a botanical assistant. When the user provides an image of flower and plant, "
           "return the data split into two explicit sections: translate the headings 'What it is' and 'What it can do'. into requested language"
@@ -69,6 +65,7 @@ def add_text(text):
 
 def flower_analize(img_bytes):
     message = types.Part.from_bytes(data= img_bytes,mime_type="image/jpeg")
+    first_chunk =True
     selecte = switch.get()
     prompt = f"Write your entire response ONLY in {selecte}"
     con = [message, prompt]
@@ -139,7 +136,7 @@ chat = ctk.CTkTextbox(window, width=425, height=600, bg_color="#000001", fg_colo
 chat.configure(state="disabled")
 chat.pack(side ="right",fill="y", expand=False)
 
-image_display = ctk.CTkLabel(window,width=400, height=400, text="")
+image_display = ctk.CTkLabel(window,width=400, height=400, text="", fg_color="#020B1C")
 image_display.place(x= 70, y=40)
 
 switch = ctk.CTkSegmentedButton(window, width=30, height=20, values=["English", "Ελληνικά", "Deutsch","Русский","日本語","中国人","Español"])
