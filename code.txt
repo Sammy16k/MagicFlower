@@ -69,7 +69,6 @@ def add_text(text):
 
 def flower_analize(img_bytes):
     message = types.Part.from_bytes(data= img_bytes,mime_type="image/jpeg")
-    first_chunk =True
     selecte = switch.get()
     prompt = f"Write your entire response ONLY in {selecte}"
     con = [message, prompt]
